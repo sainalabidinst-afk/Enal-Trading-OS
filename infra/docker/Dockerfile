@@ -17,8 +17,8 @@ FROM base AS build
 RUN pnpm install --frozen-lockfile
 
 ARG APP_NAME
-WORKDIR /app/${APP_NAME}
-RUN pnpm build
+WORKDIR /app
+RUN pnpm turbo run build --filter=${APP_NAME}...
 
 FROM base AS runtime
 
@@ -27,10 +27,6 @@ WORKDIR /app/${APP_NAME}
 
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/${APP_NAME}/dist ./dist
-COPY --from=build /app/packages ./packages
-COPY --from=build /app/engines ./engines
-COPY --from=build /app/services ./services
-COPY --from=build /app/agents ./agents
 
 EXPOSE 3000
 

@@ -234,6 +234,36 @@ importers:
       '@enaltrading/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@enaltrading/engines/ai-engine':
+        specifier: workspace:*
+        version: link:../../engines/ai-engine
+      '@enaltrading/engines/analytics-engine':
+        specifier: workspace:*
+        version: link:../../engines/analytics-engine
+      '@enaltrading/engines/automation-engine':
+        specifier: workspace:*
+        version: link:../../engines/automation-engine
+      '@enaltrading/engines/execution-engine':
+        specifier: workspace:*
+        version: link:../../engines/execution-engine
+      '@enaltrading/engines/knowledge-engine':
+        specifier: workspace:*
+        version: link:../../engines/knowledge-engine
+      '@enaltrading/engines/market-engine':
+        specifier: workspace:*
+        version: link:../../engines/market-engine
+      '@enaltrading/engines/memory-engine':
+        specifier: workspace:*
+        version: link:../../engines/memory-engine
+      '@enaltrading/engines/orchestrator-engine':
+        specifier: workspace:*
+        version: link:../../engines/orchestrator-engine
+      '@enaltrading/engines/portfolio-engine':
+        specifier: workspace:*
+        version: link:../../engines/portfolio-engine
+      '@enaltrading/engines/risk-engine':
+        specifier: workspace:*
+        version: link:../../engines/risk-engine
       '@enaltrading/logger':
         specifier: workspace:*
         version: link:../../packages/logger

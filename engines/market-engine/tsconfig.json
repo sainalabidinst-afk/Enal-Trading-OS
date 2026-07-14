@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "types": ["vitest", "node"],
+    "paths": {
+      "@enaltrading/types": ["../../packages/types/src/index.ts"],
+      "@enaltrading/config": ["../../packages/config/src/index.ts"],
+      "@enaltrading/logger": ["../../packages/logger/src/index.ts"],
+      "@enaltrading/database": ["../../packages/database/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@enaltrading/apps/api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf .turbo dist"
+  },
+  "dependencies": {
+    "@enaltrading/types": "workspace:*",
+    "@enaltrading/config": "workspace:*",
+    "@enaltrading/logger": "workspace:*",
+    "@enaltrading/auth": "workspace:*",
+    "express": "^4.21.0",
+    "cors": "^2.8.0",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "tsx": "^4.7.0",
+    "eslint": "^9.0.0",
+    "vitest": "^2.0.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@enaltrading/services/sentiment",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf .turbo dist"
+  },
+  "dependencies": {
+    "@enaltrading/types": "workspace:*",
+    "@enaltrading/config": "workspace:*",
+    "@enaltrading/logger": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "tsx": "^4.7.0",
+    "vitest": "^2.0.0",
+    "eslint": "^9.0.0"
+  }
+}

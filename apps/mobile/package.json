@@ -1,0 +1,23 @@
+{
+  "name": "@enaltrading/apps/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "expo start",
+    "build": "tsc",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf .turbo dist"
+  },
+  "dependencies": {
+    "@enaltrading/types": "workspace:*",
+    "@enaltrading/ui": "workspace:*",
+    "react-native": "^0.74.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "eslint": "^9.0.0",
+    "vitest": "^2.0.0"
+  }
+}

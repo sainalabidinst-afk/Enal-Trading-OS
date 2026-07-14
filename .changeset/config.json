@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [],
+  "access": "restricted",
+  "baseBranch": "main",
+  "privatePackages": {
+    "enaltrading-os": true,
+    "@enaltrading/apps/*": true,
+    "@enaltrading/engines/*": true,
+    "@enaltrading/services/*": true,
+    "@enaltrading/agents/*": true
+  },
+  "ignore": []
+}

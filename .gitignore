@@ -58,5 +58,6 @@ pnpm-lock.yaml
 *.md
 !README.md
 !CONTRIBUTING.md
+!CHANGELOG.md
 !docs/roadmap.md
 LICENSE

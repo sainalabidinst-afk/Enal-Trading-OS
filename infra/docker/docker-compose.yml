@@ -32,20 +32,159 @@ services:
       timeout: 5s
       retries: 5
 
-  # Optional: pgvector extension for AI embeddings
-  # pgvector:
-  #   image: pgvector/pgvector:pg16
-  #   container_name: enaltrading-pgvector
-  #   environment:
-  #     POSTGRES_USER: enaltrading
-  #     POSTGRES_PASSWORD: enaltrading
-  #     POSTGRES_DB: enaltrading
-  #   ports:
-  #     - "5433:5432"
-  #   volumes:
-  #     - pgvector_data:/var/lib/postgresql/data
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: apps/api
+    container_name: enaltrading-api
+    ports:
+      - "3001:3000"
+    environment:
+      - DATABASE_URL=postgres://enaltrading:enaltrading@postgres:5432/enaltrading
+      - REDIS_URL=redis://redis:6379
+      - PORT=3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  bff:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: apps/bff
+    container_name: enaltrading-bff
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - API_URL=http://api:3000
+      - MARKET_ENGINE_URL=http://market-engine:3000
+      - EXECUTION_ENGINE_URL=http://execution-engine:3000
+      - RISK_ENGINE_URL=http://risk-engine:3000
+      - PORTFOLIO_ENGINE_URL=http://portfolio-engine:3000
+      - AUTOMATION_ENGINE_URL=http://automation-engine:3000
+      - AI_ENGINE_URL=http://ai-engine:3000
+      - ORCHESTRATOR_ENGINE_URL=http://orchestrator-engine:3000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  market-engine:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: engines/market-engine
+    container_name: enaltrading-market-engine
+    ports:
+      - "3002:3000"
+    environment:
+      - PORT=3000
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  execution-engine:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: engines/execution-engine
+    container_name: enaltrading-execution-engine
+    ports:
+      - "3003:3000"
+    environment:
+      - PORT=3000
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  risk-engine:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: engines/risk-engine
+    container_name: enaltrading-risk-engine
+    ports:
+      - "3004:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped
+
+  portfolio-engine:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: engines/portfolio-engine
+    container_name: enaltrading-portfolio-engine
+    ports:
+      - "3005:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_URL=postgres://enaltrading:enaltrading@postgres:5432/enaltrading
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  automation-engine:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: engines/automation-engine
+    container_name: enaltrading-automation-engine
+    ports:
+      - "3006:3000"
+    environment:
+      - PORT=3000
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ai-engine:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: engines/ai-engine
+    container_name: enaltrading-ai-engine
+    ports:
+      - "3007:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped
+
+  orchestrator-engine:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        APP_NAME: engines/orchestrator-engine
+    container_name: enaltrading-orchestrator-engine
+    ports:
+      - "3008:3000"
+    environment:
+      - PORT=3000
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   postgres_data:
   redis_data:
-  # pgvector_data:

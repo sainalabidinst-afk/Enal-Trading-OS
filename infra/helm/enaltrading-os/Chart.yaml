@@ -1,0 +1,12 @@
+apiVersion: v2
+name: enaltrading-os
+description: Enal Trading OS - AI Operating System for Financial Intelligence
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - trading
+  - ai
+  - financial-intelligence
+maintainers:
+  - name: Enal Trading OS Team

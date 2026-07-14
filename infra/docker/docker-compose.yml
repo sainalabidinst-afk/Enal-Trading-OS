@@ -37,7 +37,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: apps/api
+        APP_NAME: @enaltrading/apps/api
+        APP_DIR: apps/api
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-api
     ports:
@@ -58,7 +59,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: apps/bff
+        APP_NAME: @enaltrading/apps/bff
+        APP_DIR: apps/bff
         ENTRY_POINT: src/server.ts
     container_name: enaltrading-bff
     ports:
@@ -82,7 +84,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: engines/market-engine
+        APP_NAME: @enaltrading/engines/market-engine
+        APP_DIR: engines/market-engine
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-market-engine
     ports:
@@ -99,7 +102,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: engines/execution-engine
+        APP_NAME: @enaltrading/engines/execution-engine
+        APP_DIR: engines/execution-engine
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-execution-engine
     ports:
@@ -117,7 +121,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: engines/risk-engine
+        APP_NAME: @enaltrading/engines/risk-engine
+        APP_DIR: engines/risk-engine
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-risk-engine
     ports:
@@ -131,7 +136,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: engines/portfolio-engine
+        APP_NAME: @enaltrading/engines/portfolio-engine
+        APP_DIR: engines/portfolio-engine
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-portfolio-engine
     ports:
@@ -149,7 +155,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: engines/automation-engine
+        APP_NAME: @enaltrading/engines/automation-engine
+        APP_DIR: engines/automation-engine
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-automation-engine
     ports:
@@ -167,7 +174,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: engines/ai-engine
+        APP_NAME: @enaltrading/engines/ai-engine
+        APP_DIR: engines/ai-engine
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-ai-engine
     ports:
@@ -181,7 +189,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile
       args:
-        APP_NAME: engines/orchestrator-engine
+        APP_NAME: @enaltrading/engines/orchestrator-engine
+        APP_DIR: engines/orchestrator-engine
         ENTRY_POINT: src/index.ts
     container_name: enaltrading-orchestrator-engine
     ports:

@@ -12,22 +12,19 @@ COPY packages ./packages
 COPY services ./services
 COPY agents ./agents
 
-FROM base AS build
-
 RUN pnpm install --frozen-lockfile
-
-ARG APP_NAME
-WORKDIR /app
-RUN pnpm turbo run build --filter=${APP_NAME}...
 
 FROM base AS runtime
 
-ARG APP_NAME
-WORKDIR /app/${APP_NAME}
+ARG APP_DIR
+ARG ENTRY_POINT
+ENV APP_DIR=${APP_DIR}
+ENV ENTRY_POINT=${ENTRY_POINT}
+WORKDIR /app/${APP_DIR}
 
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/${APP_NAME}/dist ./dist
+COPY --from=base /app/node_modules ./node_modules
+COPY --from=base /app/${APP_DIR}/src ./src
 
 EXPOSE 3000
 
-CMD ["node", "dist/index.js"]
+CMD /app/${APP_DIR}/node_modules/.bin/tsx ${ENTRY_POINT}

@@ -73,8 +73,7 @@ export class OHLCService {
     if (query.to) candles = candles.filter((c) => c.time <= new Date(query.to!));
 
     const limit = query.limit ?? 100;
-    const sorted = candles.sort((a, b) => b.time.getTime() - a.time.getTime());
-    const limited = sorted.slice(0, limit);
+    const limited = candles.slice(-limit).reverse();
 
     return limited.map((c) => ({
       time: c.time,

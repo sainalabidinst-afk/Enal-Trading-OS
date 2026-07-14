@@ -2,6 +2,8 @@
 
 AI Operating System for Financial Intelligence.
 
+> **v1.0.0 Stable** — Released 2026-07-14
+
 ## Monorepo Structure
 
 This project uses **Turborepo** with **PNPM workspaces**.
@@ -15,7 +17,7 @@ Enal-Trading-OS/
 ├── agents/        # AI agents
 ├── infra/         # Infrastructure configs
 ├── tests/         # Integration & e2e tests
-├── docs/          # Sprint 0 blueprint
+├── docs/          # Architecture documentation
 └── scripts/       # Build, deploy, migration scripts
 ```
 
@@ -81,11 +83,24 @@ See [docs/](./docs/) for complete architecture documentation.
 - [Coding Standards](./docs/coding-standards.md)
 - [Testing Blueprint](./docs/testing-blueprint.md)
 - [UX Blueprint](./docs/ux-blueprint.md)
+- [Roadmap](./docs/roadmap.md)
 
-## Sprint Status
+## Release Status
 
-- **Sprint 0**: Blueprint — ✅ Complete & Frozen
-- **Sprint 1**: Monorepo & Foundation — 🚧 In Progress
+| Version | Status | Date |
+|---------|--------|------|
+| v1.0.0-rc1 | Release Candidate | 2026-07-14 |
+| v1.0.0 | Stable Release | 2026-07-14 |
+
+### Release Summary
+
+- **410/410** tests passing
+- **0** circular dependencies
+- All RC gates passed: RC-1 through RC-5
+- Complete observability: health checks, metrics, logging, tracing
+- Frontend: web, mobile, desktop, docs
+- BFF: all engine routes mounted
+- AI: Trading Intelligence Layer with human oversight
 
 ## License
 

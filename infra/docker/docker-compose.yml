@@ -38,6 +38,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: apps/api
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-api
     ports:
       - "3001:3000"
@@ -58,6 +59,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: apps/bff
+        ENTRY_POINT: src/server.ts
     container_name: enaltrading-bff
     ports:
       - "3000:3000"
@@ -81,6 +83,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: engines/market-engine
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-market-engine
     ports:
       - "3002:3000"
@@ -97,6 +100,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: engines/execution-engine
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-execution-engine
     ports:
       - "3003:3000"
@@ -114,6 +118,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: engines/risk-engine
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-risk-engine
     ports:
       - "3004:3000"
@@ -127,6 +132,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: engines/portfolio-engine
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-portfolio-engine
     ports:
       - "3005:3000"
@@ -144,6 +150,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: engines/automation-engine
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-automation-engine
     ports:
       - "3006:3000"
@@ -161,6 +168,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: engines/ai-engine
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-ai-engine
     ports:
       - "3007:3000"
@@ -174,6 +182,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args:
         APP_NAME: engines/orchestrator-engine
+        ENTRY_POINT: src/index.ts
     container_name: enaltrading-orchestrator-engine
     ports:
       - "3008:3000"

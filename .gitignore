@@ -60,4 +60,5 @@ docker-compose.override.yml
 !CONTRIBUTING.md
 !CHANGELOG.md
 !docs/roadmap.md
+!docs/publishing-guide.md
 LICENSE

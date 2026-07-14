@@ -49,7 +49,7 @@ docker-compose.override.yml
 .turbo
 
 # PNPM
-pnpm-lock.yaml
+# pnpm-lock.yaml
 
 # Husky
 .husky/_

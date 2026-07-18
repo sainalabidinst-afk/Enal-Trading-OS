@@ -188,9 +188,9 @@ export class AutomationEngine {
       throw new Error(`Trigger not found: ${triggerId}`);
     }
     const result = evaluateTrigger(trigger, context);
-      if (result.fired && result.event) {
-        this.emit("automation.trigger.fired", this.name, { triggerId, triggerType: trigger.type, triggerName: trigger.name }, toMetadata(trigger.metadata));
-      }
+    if (result.fired && result.event) {
+      this.emit("automation.trigger.fired", this.name, { triggerId, triggerType: trigger.type, triggerName: trigger.name }, toMetadata(trigger.metadata));
+    }
     return { fired: result.fired, reason: result.reason };
   }
 

@@ -1,0 +1,201 @@
+syntax = "proto3";
+
+package enaltrading.market;
+
+option java_multiple_files = true;
+option java_package = "io.enaltrading.market";
+
+// Symbol represents a tradable instrument
+message Symbol {
+  string id = 1;
+  string ticker = 2;
+  string name = 3;
+  string exchange = 4;
+  string asset_class = 5;
+  string currency = 6;
+  double lot_size = 7;
+  double tick_size = 8;
+  bool is_active = 9;
+  map<string, string> metadata = 10;
+  int64 created_at = 11;
+  int64 updated_at = 12;
+}
+
+// OHLC represents candlestick data
+message OHLC {
+  string id = 1;
+  string symbol_id = 2;
+  string timeframe = 3;
+  int64 time = 4;
+  double open = 5;
+  double high = 6;
+  double low = 7;
+  double close = 8;
+  double volume = 9;
+  double adjusted_close = 10;
+  map<string, string> metadata = 11;
+  int64 created_at = 12;
+}
+
+// Tick represents individual trade data
+message Tick {
+  string id = 1;
+  string symbol_id = 2;
+  int64 time = 3;
+  double price = 4;
+  double quantity = 5;
+  string side = 6;
+  string exchange = 7;
+  repeated string conditions = 8;
+  map<string, string> metadata = 9;
+}
+
+// OrderBookLevel represents a single price level
+message OrderBookLevel {
+  double price = 1;
+  double quantity = 2;
+  int64 count = 3;
+}
+
+// OrderBook represents the full order book
+message OrderBook {
+  string id = 1;
+  string symbol_id = 2;
+  int64 time = 3;
+  repeated OrderBookLevel bids = 4;
+  repeated OrderBookLevel asks = 5;
+  double spread = 6;
+  double mid_price = 7;
+  map<string, string> metadata = 8;
+}
+
+// PatternDetection represents a detected pattern
+message PatternDetection {
+  string name = 1;
+  double confidence = 2;
+  double strength = 3;
+  int64 timestamp = 4;
+  map<string, string> metadata = 5;
+}
+
+// MarketDataService provides market data operations
+service MarketDataService {
+  // Symbol operations
+  rpc CreateSymbol(CreateSymbolRequest) returns (Symbol);
+  rpc GetSymbol(GetSymbolRequest) returns (Symbol);
+  rpc ListSymbols(ListSymbolsRequest) returns (ListSymbolsResponse);
+  rpc UpdateSymbol(UpdateSymbolRequest) returns (Symbol);
+  rpc DeleteSymbol(DeleteSymbolRequest) returns (DeleteSymbolResponse);
+
+  // OHLC operations
+  rpc GetOHLC(GetOHLCRequest) returns (GetOHLCResponse);
+  rpc ImportOHLC(ImportOHLCRequest) returns (ImportOHLCResponse);
+
+  // Tick operations
+  rpc GetTicks(GetTicksRequest) returns (GetTicksResponse);
+  rpc ImportTicks(ImportTicksRequest) returns (ImportTicksResponse);
+
+  // OrderBook operations
+  rpc GetOrderBook(GetOrderBookRequest) returns (OrderBook);
+}
+
+// Request/Response messages
+message CreateSymbolRequest {
+  string ticker = 1;
+  string name = 2;
+  string exchange = 3;
+  string asset_class = 4;
+  string currency = 5;
+  double lot_size = 6;
+  double tick_size = 7;
+  map<string, string> metadata = 8;
+}
+
+message GetSymbolRequest {
+  string symbol_id = 1;
+}
+
+message ListSymbolsRequest {
+  string ticker = 1;
+  string exchange = 2;
+  string asset_class = 3;
+  bool is_active = 4;
+  int32 page = 5;
+  int32 page_size = 6;
+}
+
+message ListSymbolsResponse {
+  repeated Symbol data = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+  int32 total_pages = 5;
+}
+
+message UpdateSymbolRequest {
+  string symbol_id = 1;
+  string ticker = 2;
+  string name = 3;
+  string exchange = 4;
+  string asset_class = 5;
+  string currency = 6;
+  double lot_size = 7;
+  double tick_size = 8;
+  bool is_active = 9;
+  map<string, string> metadata = 10;
+}
+
+message DeleteSymbolRequest {
+  string symbol_id = 1;
+}
+
+message DeleteSymbolResponse {
+  bool success = 1;
+}
+
+message GetOHLCRequest {
+  string symbol_id = 1;
+  string timeframe = 2;
+  int64 from = 3;
+  int64 to = 4;
+  int32 limit = 5;
+}
+
+message GetOHLCResponse {
+  repeated OHLC data = 1;
+}
+
+message ImportOHLCRequest {
+  string symbol_id = 1;
+  string timeframe = 2;
+  repeated OHLC candles = 3;
+}
+
+message ImportOHLCResponse {
+  int32 imported = 1;
+}
+
+message GetTicksRequest {
+  string symbol_id = 1;
+  int64 from = 2;
+  int64 to = 3;
+  int32 limit = 4;
+}
+
+message GetTicksResponse {
+  repeated Tick data = 1;
+}
+
+message ImportTicksRequest {
+  string symbol_id = 1;
+  repeated Tick ticks = 2;
+}
+
+message ImportTicksResponse {
+  int32 imported = 1;
+}
+
+message GetOrderBookRequest {
+  string symbol_id = 1;
+  int32 depth = 2;
+}

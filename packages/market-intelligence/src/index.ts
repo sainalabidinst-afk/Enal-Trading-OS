@@ -13,11 +13,8 @@
 
 import { createLogger } from "@enaltrading/logger";
 import { EventBus } from "@enaltrading/event-infrastructure";
-import {
-  CanonicalTick,
-  CanonicalOHLC,
-  AggregatedBar,
-} from "@enaltrading/market-pipeline";
+import { CanonicalTick, CanonicalOHLC, AggregatedBar } from "@enaltrading/market-pipeline";
+import { FeatureStore, FeatureValue } from "@enaltrading/feature-store";
 
 const logger = createLogger({ name: "market-intelligence" });
 
@@ -165,12 +162,14 @@ export interface MarketIntelligenceContext {
 export class MarketIntelligenceEngine {
   private readonly logger = createLogger({ name: "market-intelligence:engine" });
   private readonly eventBus: EventBus;
+  private readonly featureStore: FeatureStore;
   private readonly stateCache = new Map<string, MarketState>();
   private readonly regimeCache = new Map<string, MarketRegimeAnalysis>();
   private readonly liquidityCache = new Map<string, LiquidityZone[]>();
 
-  constructor(eventBus: EventBus) {
+  constructor(eventBus: EventBus, featureStore: FeatureStore) {
     this.eventBus = eventBus;
+    this.featureStore = featureStore;
   }
 
   async analyze(
@@ -181,8 +180,25 @@ export class MarketIntelligenceEngine {
   ): Promise<MarketIntelligenceContext> {
     this.logger.info("Analyzing market intelligence", { symbolId, timeframe, barCount: bars.length });
 
+    const ohlc: CanonicalOHLC[] = bars.map((b) => ({
+      symbolId: b.symbolId,
+      timeframe: b.timeframe,
+      time: b.time,
+      open: b.open,
+      high: b.high,
+      low: b.low,
+      close: b.close,
+      volume: b.volume,
+    }));
+
+    const vwapFeature = this.featureStore.get("F-025", symbolId);
+    const vwapValue = vwapFeature?.value as number | undefined || 0;
+
+    const sma20Feature = this.featureStore.compute("F-SMA-20", symbolId, { ohlc });
+    const sma20 = sma20Feature ? (sma20Feature.value as number) : 0;
+
     const marketState = await this.determineMarketState(symbolId, bars);
-    const regime = await this.analyzeRegime(symbolId, timeframe, bars);
+    const regime = await this.analyzeRegime(symbolId, timeframe, bars, sma20, vwapValue);
     const narrative = await this.generateNarrative(symbolId, timeframe, bars, regime);
     const liquidityZones = await this.identifyLiquidityZones(symbolId, timeframe, bars);
     const trend = await this.analyzeTrend(symbolId, timeframe, bars);
@@ -228,7 +244,7 @@ export class MarketIntelligenceEngine {
     };
   }
 
-  private async analyzeRegime(symbolId: string, timeframe: string, bars: AggregatedBar[]): Promise<MarketRegimeAnalysis> {
+  private async analyzeRegime(symbolId: string, timeframe: string, bars: AggregatedBar[], sma20 = 0, vwap = 0): Promise<MarketRegimeAnalysis> {
     if (bars.length < 20) {
       return {
         symbolId,

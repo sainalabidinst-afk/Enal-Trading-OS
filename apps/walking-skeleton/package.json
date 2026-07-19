@@ -1,0 +1,27 @@
+{
+  "name": "@enaltrading/walking-skeleton",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/main.ts",
+  "types": "./src/main.ts",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf .turbo dist"
+  },
+  "dependencies": {
+    "@enaltrading/runtime-kernel": "workspace:*",
+    "@enaltrading/event-infrastructure": "workspace:*",
+    "@enaltrading/market-pipeline": "workspace:*",
+    "@enaltrading/feature-store": "workspace:*",
+    "@enaltrading/market-intelligence": "workspace:*",
+    "@enaltrading/observability": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "tsx": "^4.7.0",
+    "vitest": "^2.0.0"
+  }
+}

@@ -6,6 +6,7 @@
  * - Event Bus
  * - Publisher / Subscriber
  * - Schema Registry
+ * - Event Registry
  * - Dead Letter Queue
  * - Retry Policy
  * - Event Validation
@@ -13,6 +14,50 @@
  */
 
 import { createLogger } from "@enaltrading/logger";
+
+// ============================================================================
+// Event Registry
+// ============================================================================
+
+export interface EventDefinition {
+    type: string;
+    version: string;
+    name: string;
+    description: string;
+    category: "market" | "portfolio" | "risk" | "execution" | "automation" | "ai" | "system";
+    payload: Record<string, unknown>;
+    schemaRef?: string;
+}
+
+export class EventRegistry {
+    private readonly events = new Map<string, EventDefinition>();
+    private readonly logger = createLogger({ name: "event-infrastructure:event-registry" });
+
+    register(definition: EventDefinition): void {
+        const key = `${definition.type}:${definition.version}`;
+        this.events.set(key, definition);
+        this.logger.info("Event registered", { type: definition.type, version: definition.version });
+    }
+
+    get(type: string, version?: string): EventDefinition | undefined {
+        if (version) {
+            return this.events.get(`${type}:${version}`);
+        }
+        return Array.from(this.events.values()).find((e) => e.type === type);
+    }
+
+    getByCategory(category: string): EventDefinition[] {
+        return Array.from(this.events.values()).filter((e) => e.category === category);
+    }
+
+    getAll(): EventDefinition[] {
+        return Array.from(this.events.values());
+    }
+
+    exists(type: string, version: string): boolean {
+        return this.events.has(`${type}:${version}`);
+    }
+}
 
 // ============================================================================
 // Types

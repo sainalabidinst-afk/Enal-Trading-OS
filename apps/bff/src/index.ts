@@ -9,6 +9,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { createLogger } from "@enaltrading/logger";
+import { rateLimit } from "@enaltrading/security";
 
 const logger = createLogger({ name: "bff" });
 
@@ -18,6 +19,7 @@ const PORT = process.env.BFF_PORT || 3002;
 app.use(cors());
 app.use(helmet());
 app.use(express.json());
+app.use(rateLimit);
 
 app.use((_req, res, next) => {
   const traceId = _req.headers["x-trace-id"] || `trace-${Date.now()}`;

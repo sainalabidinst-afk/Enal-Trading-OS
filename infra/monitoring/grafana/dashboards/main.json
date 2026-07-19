@@ -1,0 +1,93 @@
+{
+  "title": "Enal Trading OS - Main Dashboard",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Total Events Processed",
+      "targets": [
+        {
+          "expr": "sum(event_bus_events_processed_total)",
+          "legendFormat": "Events"
+        }
+      ],
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 }
+    },
+    {
+      "type": "stat",
+      "title": "DLQ Queue Depth",
+      "targets": [
+        {
+          "expr": "sum(dead_letter_queue_depth)",
+          "legendFormat": "DLQ"
+        }
+      ],
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 0 }
+    },
+    {
+      "type": "stat",
+      "title": "Active Sagas",
+      "targets": [
+        {
+          "expr": "sum(sagas_active_total)",
+          "legendFormat": "Active Sagas"
+        }
+      ],
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 0 }
+    },
+    {
+      "type": "stat",
+      "title": "API Response p95 (ms)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(api_response_duration_seconds_bucket[5m]))",
+          "legendFormat": "p95"
+        }
+      ],
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 }
+    },
+    {
+      "type": "graph",
+      "title": "Request Throughput (req/s)",
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total[1m]))",
+          "legendFormat": "Throughput"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 }
+    },
+    {
+      "type": "graph",
+      "title": "Memory Usage by Service",
+      "targets": [
+        {
+          "expr": "process_resident_memory_bytes",
+          "legendFormat": "{{service}}"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 }
+    },
+    {
+      "type": "graph",
+      "title": "Database Connection Pool",
+      "targets": [
+        {
+          "expr": "pg_pool_connections_total",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 }
+    },
+    {
+      "type": "graph",
+      "title": "Redis Memory Usage",
+      "targets": [
+        {
+          "expr": "redis_memory_used_bytes",
+          "legendFormat": "Memory"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 }
+    }
+  ]
+}

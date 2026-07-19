@@ -1,0 +1,211 @@
+openapi: 3.0.3
+info:
+  title: Enal Trading OS API
+  version: 1.0.0
+  description: API for Enal Trading OS - AI Operating System for Financial Intelligence
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+  - url: https://api.enaltrading.io
+    description: Production server
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, degraded]
+                  service:
+                    type: string
+                  version:
+                    type: string
+
+  /api/v1/workspace/dashboard:
+    get:
+      summary: Get unified workspace dashboard
+      responses:
+        '200':
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  marketIntelligence:
+                    type: object
+                    nullable: true
+                  portfolio:
+                    type: object
+                    nullable: true
+                  risk:
+                    type: object
+                    nullable: true
+                  ai:
+                    type: object
+                    nullable: true
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /api/v1/workspace/market:
+    get:
+      summary: Get market data
+      parameters:
+        - name: symbol
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Market data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  symbols:
+                    type: array
+                    items:
+                      type: object
+                  watchlist:
+                    type: array
+                    items:
+                      type: object
+                  marketState:
+                    type: object
+                    nullable: true
+                  regime:
+                    type: string
+                    nullable: true
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /api/v1/workspace/portfolio:
+    get:
+      summary: Get portfolio data
+      responses:
+        '200':
+          description: Portfolio data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    nullable: true
+                  positions:
+                    type: array
+                  pnl:
+                    type: object
+                    nullable: true
+                  allocation:
+                    type: object
+                    nullable: true
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /api/v1/workspace/risk:
+    get:
+      summary: Get risk data
+      responses:
+        '200':
+          description: Risk data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  limits:
+                    type: array
+                  exposure:
+                    type: object
+                    nullable: true
+                  alerts:
+                    type: array
+                  report:
+                    type: object
+                    nullable: true
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /api/v1/workspace/ai:
+    get:
+      summary: Get AI analysis
+      responses:
+        '200':
+          description: AI analysis
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  analysis:
+                    type: object
+                    nullable: true
+                  signals:
+                    type: array
+                  recommendations:
+                    type: array
+                  timestamp:
+                    type: string
+                    format: date-time
+    post:
+      summary: Chat with AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+      responses:
+        '200':
+          description: AI response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time

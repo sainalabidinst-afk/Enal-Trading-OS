@@ -1,0 +1,60 @@
+{
+  "title": "Enal Trading OS - Event Bus Dashboard",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Events Published/sec",
+      "targets": [
+        {
+          "expr": "rate(event_bus_events_published_total[1m])",
+          "legendFormat": "{{type}}"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+    },
+    {
+      "type": "graph",
+      "title": "Events Processed/sec",
+      "targets": [
+        {
+          "expr": "rate(event_bus_events_processed_total[1m])",
+          "legendFormat": "{{type}}"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+    },
+    {
+      "type": "stat",
+      "title": "Failed to Processed Ratio",
+      "targets": [
+        {
+          "expr": "rate(event_bus_events_failed_total[5m]) / rate(event_bus_events_processed_total[5m])",
+          "legendFormat": "Failure Rate"
+        }
+      ],
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 8 }
+    },
+    {
+      "type": "stat",
+      "title": "DLQ Depth",
+      "targets": [
+        {
+          "expr": "dead_letter_queue_depth",
+          "legendFormat": "DLQ"
+        }
+      ],
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 8 }
+    },
+    {
+      "type": "table",
+      "title": "Event Processing Latency (p95)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, rate(event_bus_processing_duration_seconds_bucket[5m]))",
+          "legendFormat": "Latency"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+groups:
+  - name: enaltrading-critical
+    rules:
+      - alert: DatabaseDown
+        expr: pg_up == 0
+        for: 30s
+        labels:
+          severity: critical
+          team: database
+        annotations:
+          summary: "PostgreSQL database is unreachable"
+          description: "PostgreSQL has been down for more than 30 seconds"
+          runbook_url: "https://wiki.enaltrading.io/runbooks/database-down"
+
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 30s
+        labels:
+          severity: critical
+          team: infrastructure
+        annotations:
+          summary: "Redis is unreachable"
+          description: "Redis has been down for more than 30 seconds"
+
+      - alert: HighDLQDepth
+        expr: dead_letter_queue_depth > 1000
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "High Dead Letter Queue depth"
+          description: "DLQ has {{ $value }} messages, exceeds threshold of 1000"
+
+      - alert: ServiceUnhealthy
+        expr: health_status{status!="healthy"} == 1
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Service health check failed"
+          description: "{{ $labels.service }} is unhealthy"
+
+  - name: enaltrading-warning
+    rules:
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes / 1024 / 1024 > 500
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "High memory usage"
+          description: "Service {{ $labels.service }} using {{ $value }}MB memory"
+
+      - alert: HighCPUUsage
+        expr: rate(process_cpu_seconds_total[1m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "High CPU usage"
+          description: "Service {{ $labels.service }} CPU usage above 80%"
+
+      - alert: EventProcessingSlow
+        expr: histogram_quantile(0.95, rate(event_bus_processing_duration_seconds_bucket[5m])) > 2
+        for: 2m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Event processing slow"
+          description: "p95 event processing latency {{ $value }}s exceeds 2s threshold"
+
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "High error rate"
+          description: "HTTP 5xx error rate {{ $value }}% exceeds 5% threshold"
+
+  - name: enaltrading-info
+    rules:
+      - alert: DeploymentDetected
+        expr: changes(kube_deployment_status_replicas_updated{namespace="enaltrading"}[1m]) > 0
+        for: 30s
+        labels:
+          severity: info
+          team: devops
+        annotations:
+          summary: "New deployment detected"
+          description: "Deployment {{ $labels.deployment }} updated in namespace enaltrading"

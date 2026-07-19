@@ -74,16 +74,21 @@ See [docs/](./docs/) for complete architecture documentation.
 - [Architecture](./docs/architecture.md)
 - [Domain Model](./docs/domain-model.md)
 - [API Specification](./docs/api-spec.md)
+- [OpenAPI Spec](./docs/architecture/openapi.yaml)
 - [Engine Contracts](./docs/engine-contracts.md)
 - [Database Design](./docs/database.md)
 - [State Machine](./docs/state-machine.md)
 - [Sequence Diagrams](./docs/sequence-diagrams.md)
 - [Component Diagram](./docs/component-diagram.md)
-- [ADR](./docs/adr.md)
+- [ADR](./docs/architecture/adr-000-architecture-baseline-ratification.md)
 - [Coding Standards](./docs/coding-standards.md)
 - [Testing Blueprint](./docs/testing-blueprint.md)
 - [UX Blueprint](./docs/ux-blueprint.md)
 - [Roadmap](./docs/roadmap.md)
+- [Operations Runbook](./docs/operations/runbook.md)
+- [SLO/SLI Definitions](./docs/operations/slo-sli.md)
+- [Log Retention](./docs/operations/log-retention.md)
+- [Secret Rotation](./docs/operations/secret-rotation.md)
 
 ## Release Status
 

@@ -22,11 +22,12 @@ const logger = createLogger({ name: "strategy-runtime" });
 // ============================================================================
 
 export interface StrategyContext {
-  symbolId: string;
-  timeframe: string;
-  marketIntelligence?: unknown;
-  features?: unknown;
-  traceId: string;
+    symbolId: string;
+    timeframe: string;
+    marketIntelligence?: unknown;
+    features?: unknown;
+    featureValues?: Record<string, number | Record<string, number>>;
+    traceId: string;
 }
 
 export interface StrategySignal {

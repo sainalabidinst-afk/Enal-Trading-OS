@@ -27,15 +27,28 @@ export interface EventDefinition {
     category: "market" | "portfolio" | "risk" | "execution" | "automation" | "ai" | "system";
     payload: Record<string, unknown>;
     schemaRef?: string;
+    deprecated?: boolean;
+    deprecationMessage?: string;
+    migrationPath?: string;
+    compatibility?: "backward" | "forward" | "breaking";
+    status?: "draft" | "active" | "deprecated" | "removed";
 }
 
 export class EventRegistry {
     private readonly events = new Map<string, EventDefinition>();
+    private readonly versions = new Map<string, string[]>();
     private readonly logger = createLogger({ name: "event-infrastructure:event-registry" });
 
     register(definition: EventDefinition): void {
         const key = `${definition.type}:${definition.version}`;
         this.events.set(key, definition);
+        
+        const typeVersions = this.versions.get(definition.type) || [];
+        if (!typeVersions.includes(definition.version)) {
+            typeVersions.push(definition.version);
+        }
+        this.versions.set(definition.type, typeVersions);
+        
         this.logger.info("Event registered", { type: definition.type, version: definition.version });
     }
 
@@ -56,6 +69,51 @@ export class EventRegistry {
 
     exists(type: string, version: string): boolean {
         return this.events.has(`${type}:${version}`);
+    }
+
+    getVersions(type: string): string[] {
+        return [...(this.versions.get(type) || [])];
+    }
+
+    checkCompatibility(eventType: string, consumerVersion: string, producerVersion: string): "compatible" | "incompatible" | "unknown" {
+        const versions = this.versions.get(eventType) || [];
+        
+        if (!versions.length) return "unknown";
+        
+        const semver = (v: string) => v.split(".").map(Number);
+        const [cvMajor] = semver(consumerVersion);
+        const [pvMajor] = semver(producerVersion);
+        
+        if (cvMajor === pvMajor) return "compatible";
+        return "incompatible";
+    }
+
+    deprecate(type: string, version: string, message: string, migrationPath?: string): boolean {
+        const key = `${type}:${version}`;
+        const event = this.events.get(key);
+        if (!event) return false;
+        
+        event.deprecated = true;
+        event.deprecationMessage = message;
+        event.migrationPath = migrationPath;
+        
+        this.logger.warn("Event deprecated", { type, version, message });
+        return true;
+    }
+
+    isDeprecated(type: string, version: string): boolean {
+        const key = `${type}:${version}`;
+        const event = this.events.get(key);
+        return event?.deprecated ?? false;
+    }
+
+    getLatest(): EventDefinition[] {
+        return Array.from(this.versions.entries())
+            .map(([type, versions]) => {
+                const latest = versions.sort().pop();
+                return this.events.get(`${type}:${latest}`);
+            })
+            .filter((e): e is EventDefinition => !!e);
     }
 }
 

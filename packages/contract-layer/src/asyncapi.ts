@@ -22,6 +22,14 @@ export const ASYNCAPI_SPEC = {
     },
   },
   channels: {
+    "feature.computed": {
+      publish: {
+        summary: "Published when a feature is computed",
+        message: {
+          $ref: "#/components/messages/FeatureComputed",
+        },
+      },
+    },
     "market.symbol.created": {
       publish: {
         summary: "Published when a new symbol is created",
@@ -160,6 +168,15 @@ export const ASYNCAPI_SPEC = {
         contentType: "application/json",
         payload: {
           $ref: "#/components/schemas/MarketSymbolCreatedPayload",
+        },
+      },
+      FeatureComputed: {
+        name: "FeatureComputed",
+        title: "Feature Computed",
+        summary: "Published when a feature value is computed",
+        contentType: "application/json",
+        payload: {
+          $ref: "#/components/schemas/FeatureComputedPayload",
         },
       },
       MarketSymbolUpdated: {
@@ -304,6 +321,23 @@ export const ASYNCAPI_SPEC = {
         required: ["symbol"],
         properties: {
           symbol: { $ref: "#/components/schemas/Symbol" },
+        },
+      },
+      FeatureComputedPayload: {
+        type: "object",
+        required: ["featureId", "symbolId", "value", "quality"],
+        properties: {
+          featureId: { type: "string" },
+          symbolId: { type: "string" },
+          value: {
+            oneOf: [
+              { type: "number" },
+              { type: "object", additionalProperties: { type: "number" } },
+            ],
+          },
+          quality: { type: "number" },
+          computedAt: { type: "string", format: "date-time" },
+          metadata: { type: "object" },
         },
       },
       MarketSymbolUpdatedPayload: {

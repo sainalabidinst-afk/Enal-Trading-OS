@@ -17,10 +17,9 @@ Setiap sprint memiliki:
 | Sprint | Status |
 |--------|--------|
 | Sprint 0 | ✅ CLOSED |
-| Sprint 1 | ✅ CLOSED |
-| Wave 1 | ✅ CLOSED |
-| Wave 2 | ✅ CLOSED |
-| Sprint 3 | 🟢 CERTIFIED |
+| Sprint 1 | 🟡 CONDITIONALLY ACCEPTED |
+| Sprint 2 | ✅ CLOSED |
+| Sprint 3 | ⏳ PENDING |
 | Sprint 4 | 🟢 CERTIFIED |
 | Sprint 5 | 🟢 CERTIFIED |
 | Sprint 6 | 🟢 CERTIFIED |
@@ -32,6 +31,7 @@ Setiap sprint memiliki:
 | v1.0.0 Release Candidate | 🟢 ASSEMBLY COMPLETE |
 | v1.0.0 Stable Release | 🟢 RELEASED |
 
+**Sprint 2 Completion Date:** 2026-07-20
 **Sprint 3 Certification Date:** 2026-07-12
 **Sprint 4 Certification Date:** 2026-07-12
 **Sprint 5 Certification Date:** 2026-07-14
@@ -217,7 +217,33 @@ Setiap engine tidak dianggap selesai sebelum memenuhi seluruh checklist berikut:
 - **Sprint 5 (Trading AI) mencapai status Certified (🟢) sebelum Sprint 6 dimulai.**
 - **Sprint 6 (Frontend Experience) mencapai status Certified (🟢) sebelum Post-6 dimulai.**
 
-**Dependencies:** Sprint 1 (monorepo setup).
+**Dependencies:** Sprint 1 (conditionally accepted).
+
+---
+
+## Sprint 2: Core Trading Runtime — ✅ CLOSED
+
+**Planning Document:** `docs/sprint-2-plan.md`
+**Final Report:** `docs/final-completion-report.md`
+
+**Fokus**: Extend Walking Skeleton into full trading platform backbone.
+
+**Duration**: 2-3 weeks.
+
+### Milestones:
+
+| Milestone | Focus | Status |
+|-----------|-------|--------|
+| M2.1 | Canonical Event Model | ✅ COMPLETE |
+| M2.2A-D | Feature Store Expansion | ✅ COMPLETE |
+| M2.3 | Market Intelligence Enhancement | ✅ COMPLETE |
+| M2.4 | Strategy Runtime Foundation | ✅ COMPLETE |
+| M2.5 | Decision Pipeline & Risk | ✅ COMPLETE |
+| M2.6 | Replay & Deterministic Execution | ✅ COMPLETE |
+
+**Dependencies:** Sprint 1 conditionally accepted.
+
+### Wave 2: Reliability & Contracts (CLOSED ✅)
 
 ---
 

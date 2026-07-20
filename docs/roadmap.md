@@ -82,33 +82,29 @@ Setiap sprint memiliki:
 
 ---
 
-## Sprint 1: Monorepo & Fondasi
+## Sprint 1: Platform Engineering — 🟡 CONDITIONALLY ACCEPTED
 
-**Fokus**: Setup workspace, tooling, dan fondasi teknis.
-**Durasi**: 1-2 minggu.
+**Certification Date:** 2026-07-19
+**Certifying Authority:** Architecture Review Board
+**Status:** Implementation Complete, Runtime Validation Pending
 
-| Deliverable | Description |
-|-------------|-------------|
-| Monorepo setup | Turborepo + PNPM workspaces |
-| Package structure | Semua folder packages/, engines/, services/, agents/ dibuat |
-| BFF structure | apps/bff/ dengan Web, Desktop, Mobile BFF |
-| Shared packages | types, config, utils, logger, database, auth |
-| CI/CD pipeline | GitHub Actions: lint, typecheck, test, build |
-| Linting & formatting | ESLint, Prettier, convention across monorepo |
-| Database setup | PostgreSQL + TimescaleDB, Redis lokal |
-| Event bus setup | Redis Streams sebagai event bus lokal |
-| Docker compose | Dev environment via docker-compose |
-| Test infrastructure | Vitest setup, test runner, coverage config |
+**Fokus**: Walking Skeleton end-to-end flow proving platform foundation.
+
+| Deliverable | Status |
+|-------------|--------|
+| Kernel Runtime | ✅ Complete (packages/runtime-kernel) |
+| Event Infrastructure | ✅ Complete (packages/event-infrastructure) |
+| Feature Store | ✅ Complete (packages/feature-store - VWAP, SMA-20, SMA-50) |
+| Market Pipeline | ✅ Complete (packages/market-pipeline) |
+| Market Intelligence | ✅ Complete (packages/market-intelligence) |
+| Observability | ✅ Complete (packages/observability) |
+| Event Registry | ✅ Complete (packages/event-infrastructure) |
+| Walking Skeleton | ✅ Complete (apps/walking-skeleton) |
 
 **Acceptance Criteria:**
-- `pnpm install` berhasil.
-- `pnpm lint` dan `pnpm typecheck` passing.
-- `pnpm test` menjalankan semua test.
-- `pnpm dev` menjalankan API + WebSocket server.
-- Database dan Redis dapat dijalankan via docker-compose.
-- CI/CD pipeline hijau (semua checks passing).
+- Tick → Normalize → Feature Store → Market Intelligence → Canonical Event → Event Bus → Observability
 
-**Dependencies:** Sprint 0 blueprint disetujui.
+**Runtime Validation Package:** `docs/sprint-1-validation.md`
 
 ---
 

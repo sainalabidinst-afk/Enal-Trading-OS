@@ -9,6 +9,7 @@ import { VolatilityService } from "./volatility-service";
 import { MarketStateService } from "./market-state-service";
 import { MarketDataProvider, MockMarketDataProvider, ProductionMarketDataProvider, HistoricalMarketDataProvider, ProviderConfig, ProviderStatus } from "./providers";
 import { EventBus } from "./events";
+import { SMAIndicator, EMAIndicator, RSIIndicator } from "./indicators";
 
 const logger = createLogger({ name: "market-engine" });
 
@@ -36,10 +37,10 @@ export class MarketEngine {
     this.marketStateService = new MarketStateService(eventBus);
     this.dataProvider = dataProvider || new MockMarketDataProvider();
 
-    this.indicatorEngine.register(new (require("./indicators").SMAIndicator)(20));
-    this.indicatorEngine.register(new (require("./indicators").SMAIndicator)(50));
-    this.indicatorEngine.register(new (require("./indicators").EMAIndicator)(20));
-    this.indicatorEngine.register(new (require("./indicators").RSIIndicator)(14));
+    this.indicatorEngine.register(new SMAIndicator(20));
+    this.indicatorEngine.register(new SMAIndicator(50));
+    this.indicatorEngine.register(new EMAIndicator(20));
+    this.indicatorEngine.register(new RSIIndicator(14));
   }
 
   async initialize(): Promise<void> {

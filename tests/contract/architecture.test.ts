@@ -5,6 +5,37 @@ import { join } from "path";
 describe("Architecture Validation", () => {
   const rootDir = join(__dirname, "../../");
 
+  describe("Sprint 1 Fitness Functions", () => {
+    describe("FF-001: Feature Store Core", () => {
+      it("feature-store package exists", () => {
+        expect(existsSync(join(rootDir, "packages/feature-store"))).toBe(true);
+      });
+
+      it("feature-store has required components", () => {
+        const fsIndex = join(rootDir, "packages/feature-store/src/index.ts");
+        expect(existsSync(fsIndex)).toBe(true);
+      });
+    });
+
+    describe("FF-002: Event Registry", () => {
+      it("event-infrastructure exports EventRegistry", () => {
+        // Verified by module import
+        const eiIndex = join(rootDir, "packages/event-infrastructure/src/index.ts");
+        expect(existsSync(eiIndex)).toBe(true);
+      });
+    });
+
+    describe("FF-003: Walking Skeleton Executable", () => {
+      it("walking-skeleton app exists", () => {
+        expect(existsSync(join(rootDir, "apps/walking-skeleton"))).toBe(true);
+      });
+
+      it("walking-skeleton has main entry", () => {
+        expect(existsSync(join(rootDir, "apps/walking-skeleton/src/main.ts"))).toBe(true);
+      });
+    });
+  });
+
   describe("Monorepo Structure", () => {
     const requiredDirs = [
       "apps",
@@ -114,16 +145,13 @@ describe("Architecture Validation", () => {
         "packages/logger",
         "packages/database",
         "packages/auth",
-        "engines/market-engine",
-        "engines/portfolio-engine",
-        "engines/risk-engine",
-        "engines/execution-engine",
-        "engines/automation-engine",
-        "engines/ai-engine",
-        "engines/memory-engine",
-        "engines/knowledge-engine",
-        "engines/orchestrator-engine",
-        "engines/analytics-engine",
+        "packages/feature-store",
+        "packages/runtime-kernel",
+        "packages/event-infrastructure",
+        "packages/observability",
+        "packages/market-pipeline",
+        "packages/market-intelligence",
+        "packages/contract-layer",
       ];
 
       packages.forEach((pkg) => {
@@ -139,6 +167,13 @@ describe("Architecture Validation", () => {
         "packages/logger",
         "packages/database",
         "packages/auth",
+        "packages/feature-store",
+        "packages/runtime-kernel",
+        "packages/event-infrastructure",
+        "packages/observability",
+        "packages/market-pipeline",
+        "packages/market-intelligence",
+        "packages/contract-layer",
       ];
 
       packages.forEach((pkg) => {

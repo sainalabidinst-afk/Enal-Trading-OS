@@ -1,0 +1,30 @@
+{
+  "name": "@enaltrading/contract-layer",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "generate:openapi": "tsx src/generators/openapi-generator.ts",
+    "generate:asyncapi": "tsx src/generators/asyncapi-generator.ts",
+    "generate:protobuf": "tsx src/generators/protobuf-generator.ts",
+    "generate:sdk": "tsx src/generators/sdk-generator.ts",
+    "generate:all": "pnpm generate:openapi && pnpm generate:asyncapi && pnpm generate:protobuf && pnpm generate:sdk",
+    "clean": "rm -rf .turbo dist generated"
+  },
+  "dependencies": {
+    "@enaltrading/types": "workspace:*",
+    "@enaltrading/logger": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "eslint": "^9.0.0",
+    "vitest": "^2.0.0",
+    "tsx": "^4.7.0"
+  }
+}

@@ -1,0 +1,54 @@
+title = "Enal Trading OS - Gitleaks Configuration"
+version = 3
+
+[[rules]]
+id = "enaltrading-generic-secret"
+description = "Generic secret detection for Enal Trading OS"
+regex = '''(?i)(secret|password|api_key|apikey|token|private_key|credential)["'`]?["']?[\s]*[=:]["'`]?["']?[a-z0-9]{16,}["'`]?'''
+entropy = 3.5
+keywords = ["secret", "password", "api_key", "apikey", "token", "private_key", "credential"]
+
+[[rules]]
+id = "enaltrading-jwt-secret"
+description = "JWT secret detection"
+regex = '''(?i)JWT_SECRET["\s]*[=:"]([a-z0-9]{32,})'''
+keywords = ["JWT_SECRET"]
+
+[[rules]]
+id = "enaltrading-database-url"
+description = "Database URL with credentials"
+regex = '''(?i)postgres://[^:]+:[^@]+@[^/]+/[^"'\s]+'''
+keywords = ["postgres://"]
+
+[[rules]]
+id = "enaltrading-redis-url"
+description = "Redis URL with credentials"
+regex = '''(?i)redis://[^:]*:[^@]*@[^/]+/[^"'\s]*'''
+keywords = ["redis://"]
+
+[[rules]]
+id = "enaltrading-api-key"
+description = "API key pattern"
+regex = '''(?i)[a-z0-9]{32}(-[a-z0-9]{8}){3}-[a-z0-9]{12}'''
+keywords = ["api_key"]
+
+[allowlist]
+description = "Allowlisted paths"
+paths = [
+    '''\.env\.example$''',
+    '''\.env\.template$''',
+    '''docs/.*''',
+    '''CHANGELOG\.md$''',
+    '''README\.md$'''
+]
+
+commit_allowed = false
+path_allowed = true
+stopwords = [
+    "test",
+    "mock",
+    "fake",
+    "placeholder",
+    "xxx",
+    "example"
+]

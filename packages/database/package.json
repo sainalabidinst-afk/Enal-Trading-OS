@@ -10,6 +10,7 @@
     "test:watch": "vitest",
     "migrate": "pnpm --filter @enaltrading/database run migrate:run",
     "migrate:run": "tsx src/migrations/run.ts",
+    "migrate:rollback": "tsx src/migrations/rollback.ts",
     "clean": "rm -rf .turbo dist"
   },
   "devDependencies": {

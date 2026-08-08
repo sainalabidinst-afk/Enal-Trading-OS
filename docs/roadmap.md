@@ -17,10 +17,9 @@ Setiap sprint memiliki:
 | Sprint | Status |
 |--------|--------|
 | Sprint 0 | ✅ CLOSED |
-| Sprint 1 | ✅ CLOSED |
-| Wave 1 | ✅ CLOSED |
-| Wave 2 | ✅ CLOSED |
-| Sprint 3 | 🟢 CERTIFIED |
+| Sprint 1 | 🟡 CONDITIONALLY ACCEPTED |
+| Sprint 2 | ✅ CLOSED |
+| Sprint 3 | ⏳ PENDING |
 | Sprint 4 | 🟢 CERTIFIED |
 | Sprint 5 | 🟢 CERTIFIED |
 | Sprint 6 | 🟢 CERTIFIED |
@@ -32,6 +31,7 @@ Setiap sprint memiliki:
 | v1.0.0 Release Candidate | 🟢 ASSEMBLY COMPLETE |
 | v1.0.0 Stable Release | 🟢 RELEASED |
 
+**Sprint 2 Completion Date:** 2026-07-20
 **Sprint 3 Certification Date:** 2026-07-12
 **Sprint 4 Certification Date:** 2026-07-12
 **Sprint 5 Certification Date:** 2026-07-14
@@ -82,33 +82,29 @@ Setiap sprint memiliki:
 
 ---
 
-## Sprint 1: Monorepo & Fondasi
+## Sprint 1: Platform Engineering — 🟡 CONDITIONALLY ACCEPTED
 
-**Fokus**: Setup workspace, tooling, dan fondasi teknis.
-**Durasi**: 1-2 minggu.
+**Certification Date:** 2026-07-19
+**Certifying Authority:** Architecture Review Board
+**Status:** Implementation Complete, Runtime Validation Pending
 
-| Deliverable | Description |
-|-------------|-------------|
-| Monorepo setup | Turborepo + PNPM workspaces |
-| Package structure | Semua folder packages/, engines/, services/, agents/ dibuat |
-| BFF structure | apps/bff/ dengan Web, Desktop, Mobile BFF |
-| Shared packages | types, config, utils, logger, database, auth |
-| CI/CD pipeline | GitHub Actions: lint, typecheck, test, build |
-| Linting & formatting | ESLint, Prettier, convention across monorepo |
-| Database setup | PostgreSQL + TimescaleDB, Redis lokal |
-| Event bus setup | Redis Streams sebagai event bus lokal |
-| Docker compose | Dev environment via docker-compose |
-| Test infrastructure | Vitest setup, test runner, coverage config |
+**Fokus**: Walking Skeleton end-to-end flow proving platform foundation.
+
+| Deliverable | Status |
+|-------------|--------|
+| Kernel Runtime | ✅ Complete (packages/runtime-kernel) |
+| Event Infrastructure | ✅ Complete (packages/event-infrastructure) |
+| Feature Store | ✅ Complete (packages/feature-store - VWAP, SMA-20, SMA-50) |
+| Market Pipeline | ✅ Complete (packages/market-pipeline) |
+| Market Intelligence | ✅ Complete (packages/market-intelligence) |
+| Observability | ✅ Complete (packages/observability) |
+| Event Registry | ✅ Complete (packages/event-infrastructure) |
+| Walking Skeleton | ✅ Complete (apps/walking-skeleton) |
 
 **Acceptance Criteria:**
-- `pnpm install` berhasil.
-- `pnpm lint` dan `pnpm typecheck` passing.
-- `pnpm test` menjalankan semua test.
-- `pnpm dev` menjalankan API + WebSocket server.
-- Database dan Redis dapat dijalankan via docker-compose.
-- CI/CD pipeline hijau (semua checks passing).
+- Tick → Normalize → Feature Store → Market Intelligence → Canonical Event → Event Bus → Observability
 
-**Dependencies:** Sprint 0 blueprint disetujui.
+**Runtime Validation Package:** `docs/sprint-1-validation.md`
 
 ---
 
@@ -221,7 +217,33 @@ Setiap engine tidak dianggap selesai sebelum memenuhi seluruh checklist berikut:
 - **Sprint 5 (Trading AI) mencapai status Certified (🟢) sebelum Sprint 6 dimulai.**
 - **Sprint 6 (Frontend Experience) mencapai status Certified (🟢) sebelum Post-6 dimulai.**
 
-**Dependencies:** Sprint 1 (monorepo setup).
+**Dependencies:** Sprint 1 (conditionally accepted).
+
+---
+
+## Sprint 2: Core Trading Runtime — ✅ CLOSED
+
+**Planning Document:** `docs/sprint-2-plan.md`
+**Final Report:** `docs/final-completion-report.md`
+
+**Fokus**: Extend Walking Skeleton into full trading platform backbone.
+
+**Duration**: 2-3 weeks.
+
+### Milestones:
+
+| Milestone | Focus | Status |
+|-----------|-------|--------|
+| M2.1 | Canonical Event Model | ✅ COMPLETE |
+| M2.2A-D | Feature Store Expansion | ✅ COMPLETE |
+| M2.3 | Market Intelligence Enhancement | ✅ COMPLETE |
+| M2.4 | Strategy Runtime Foundation | ✅ COMPLETE |
+| M2.5 | Decision Pipeline & Risk | ✅ COMPLETE |
+| M2.6 | Replay & Deterministic Execution | ✅ COMPLETE |
+
+**Dependencies:** Sprint 1 conditionally accepted.
+
+### Wave 2: Reliability & Contracts (CLOSED ✅)
 
 ---
 

@@ -1,0 +1,27 @@
+{
+  "name": "@enaltrading/engineering-governance",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "governance:validate": "tsx src/fitness-functions/architecture-fitness.ts",
+    "clean": "rm -rf .turbo dist"
+  },
+  "dependencies": {
+    "@enaltrading/types": "workspace:*",
+    "@enaltrading/logger": "workspace:*",
+    "@enaltrading/event-infrastructure": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "eslint": "^9.0.0",
+    "vitest": "^2.0.0",
+    "tsx": "^4.7.0",
+    "madge": "^7.0.0"
+  }
+}

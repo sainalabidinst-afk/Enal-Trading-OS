@@ -12,7 +12,16 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "baseUrl": ".",
-    "types": ["vitest", "node"]
+    "types": ["vitest", "node"],
+    "paths": {
+      "@enaltrading/types": ["../../packages/types/src/index.ts"],
+      "@enaltrading/config": ["../../packages/config/src/index.ts"],
+      "@enaltrading/utils": ["../../packages/utils/src/index.ts"],
+      "@enaltrading/logger": ["../../packages/logger/src/index.ts"],
+      "@enaltrading/metrics": ["../../packages/metrics/src/index.ts"],
+      "@enaltrading/database": ["../../packages/database/src/index.ts"],
+      "@enaltrading/auth": ["../../packages/auth/src/index.ts"]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

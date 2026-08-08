@@ -10,6 +10,7 @@ import { tradingRoutes } from "./routes/trading";
 import { riskRoutes } from "./routes/risk";
 import { automationRoutes } from "./routes/automation";
 import { aiRoutes } from "./routes/ai";
+import { getTraceId } from "./lib/http";
 
 const logger = createLogger({ name: "bff" });
 const app = express();
@@ -18,30 +19,27 @@ const PORT = process.env.BFF_PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-app.use((_req, res, next) => {
-  const traceId = _req.headers["x-trace-id"] || `trace-${Date.now()}`;
-  (_req as any).traceId = traceId;
-  res.setHeader("X-Trace-Id", traceId as string);
-  setCurrentTraceId(traceId as string);
+app.use((req, res, next) => {
+  const traceId = getTraceId(req);
+  (req as { traceId?: string }).traceId = traceId;
+  res.setHeader("X-Trace-Id", traceId);
+  setCurrentTraceId(traceId);
   next();
 });
 
-app.use((_req, _res, next) => {
+app.use((req, res, next) => {
   const start = Date.now();
-  (_req as any).startTime = start;
-  next();
-});
-
-app.use((_req, res, next) => {
-  const start = (_req as any).startTime || Date.now();
-  const duration = Date.now() - start;
-  const traceId = (_req as any).traceId || "unknown";
-  logger.info(`${_req.method} ${_req.path}`, {
-    traceId,
-    method: _req.method,
-    path: _req.path,
-    status: res.statusCode,
-    durationMs: duration,
+  (req as { startTime?: number }).startTime = start;
+  res.on("finish", () => {
+    const duration = Date.now() - start;
+    const traceId = (req as { traceId?: string }).traceId || "unknown";
+    logger.info(`${req.method} ${req.path}`, {
+      traceId,
+      method: req.method,
+      path: req.path,
+      status: res.statusCode,
+      durationMs: duration,
+    });
   });
   next();
 });
